@@ -5,8 +5,23 @@ info:
   version: 1.0.0
 servers:
   - url: http://localhost:8071
-
 paths:
+  /cats:
+    get:
+      summary: Получить список котов.
+      operationId: getAllCats
+      tags: [ Cat ]
+      security:
+        - apiKeyAuth: [ ]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Cat"
   /cats/{id}:
     get:
       summary: Получим котика по его id
@@ -22,36 +37,19 @@ paths:
           schema:
             type: integer
             format: int64
-      response:
+      responses:
         '200':
           description: котяра найден
           content:
             application/json:
               schema:
-                $components: '#components/schemas/Cat'
+                $ref: '#/components/schemas/Cat'
         '404':
           description: котик не найден
-  /cats:
-    get:
-      summary: Получить список котов.
-      operationId: getAllCats
-      tags: [ Cat ]
-      security:
-        - apiKeyAuth: []
-      response:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: "#components/schemas/Cat"
-
 components:
-  securitySchemas:
+  securitySchemes:
     ApiKeyAuth:
-      type: ApiKey
+      type: apiKey
       in: header
       name: X-API-Key
   schemas:
