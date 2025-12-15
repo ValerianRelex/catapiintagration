@@ -1,0 +1,15 @@
+services:
+  fake-cat-api:
+    image: wiremock/wiremock:3.13.0
+    container_name: fake-cat-api
+    ports:
+      - "8071:8080"
+    volumes:
+      - ./docker/fake-cat-api-mappings/:/home/wiremock/mappings:ro
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8080/__admin/"]
+      interval: 10s
+      timeout: 2s
+      retries: 10
+      start_period: 5s
+
