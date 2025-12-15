@@ -1,0 +1,70 @@
+openapi: 3.0.1
+info:
+  title: Fake cat API
+  description: REST API для взаимодействия с WireMock заглушкой.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8071
+
+paths:
+  /cats/{id}:
+    get:
+      summary: Получим котика по его id
+      operationId: getCatById
+      tags: [ Cat ]
+      security:
+        - apiKeyAuth: [ ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Cat ID
+          schema:
+            type: integer
+            format: int64
+      response:
+        '200':
+          description: котяра найден
+          content:
+            application/json:
+              schema:
+                $components: '#components/schemas/Cat'
+        '404':
+          description: котик не найден
+  /cats:
+    get:
+      summary: Получить список котов.
+      operationId: getAllCats
+      tags: [ Cat ]
+      security:
+        - apiKeyAuth: []
+      response:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#components/schemas/Cat"
+
+components:
+  securitySchemas:
+    ApiKeyAuth:
+      type: ApiKey
+      in: header
+      name: X-API-Key
+  schemas:
+    Cat:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        breed:
+          type: string
+        age:
+          type: integer
+          format: int32
