@@ -1,7 +1,7 @@
 openapi: 3.0.1
 info:
   title: Fake cat API
-  description: REST API для взаимодействия с WireMock заглушкой.
+  description: REST API для взаимодействия с WireMock заглушкой. (но это тут заглушка, а можно реальный API юзануть)
   version: 1.0.0
 servers:
   - url: http://localhost:8071

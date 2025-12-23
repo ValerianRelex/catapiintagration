@@ -7,9 +7,26 @@ services:
     volumes:
       - ./docker/fake-cat-api-mappings/:/home/wiremock/mappings:ro
     healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8080/__admin/"]
+      test: [ "CMD", "curl", "-f", "http://localhost:8080/__admin/" ] # здесь точно внутренний адрес указывается!
       interval: 10s
       timeout: 2s
       retries: 10
       start_period: 5s
+
+  catapiintegration:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: catapiintegration
+    ports:
+      - "8899:8899"
+    working_dir: /app
+    environment:
+      CAT_API_BASE_URL: fake-cat-api:8080 # удалить... или разобраться, как файн клиенту подставить этот путь, а не ниже. для плейсхолдера
+      CAT_URL: fake-cat-api:8080
+      CAT_API_KEY: demo-secret-key
+      CAT_API_MAX_RPS: 1
+    depends_on:
+      fake-cat-api:
+        condition: service_healthy
 
